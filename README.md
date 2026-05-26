@@ -9,19 +9,28 @@
 - 规则润色引擎（Phase 1）
 - 一键复制 Markdown
 - Excel 批量：导入模板 → 按行生成 → 回填「生成内容」列并导出
+- LLM 状态自检、匿名历史记录、埋点、Git/Jira/飞书集成、语音转关键词、PDF 导出
 
 ## 快速开始
 
 ### 环境要求
 
-- JDK 21
-- Maven 3.9+
+- JDK 17
+- Maven 3.9+（或使用项目自带的 `./mvnw` / `mvnw.cmd`）
 - Node.js 20+（前端）
 
 ### 启动后端
 
 ```bash
-mvn -pl dailyflow-boot spring-boot:run
+./mvnw -pl dailyflow-boot spring-boot:run
+# Windows: mvnw.cmd -pl dailyflow-boot spring-boot:run
+```
+
+默认使用 H2 文件库（`./data/dailyflow`）。使用 PostgreSQL 时：
+
+```bash
+docker compose up postgres -d
+./mvnw -pl dailyflow-boot spring-boot:run -Dspring-boot.run.profiles=postgres
 ```
 
 API：http://localhost:8080  

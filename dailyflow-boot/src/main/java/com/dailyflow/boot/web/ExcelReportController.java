@@ -3,6 +3,7 @@ package com.dailyflow.boot.web;
 import com.dailyflow.api.dto.ExcelBatchOptions;
 import com.dailyflow.boot.excel.ExcelBatchService;
 import com.dailyflow.core.domain.EngineType;
+import jakarta.servlet.http.HttpServletRequest;
 import com.dailyflow.core.domain.ReportType;
 import com.dailyflow.core.domain.RoleType;
 import com.dailyflow.core.domain.StyleType;
@@ -52,7 +53,8 @@ public class ExcelReportController {
             @RequestParam(value = "tone", required = false) ToneType tone,
             @RequestParam(value = "style", required = false) StyleType style,
             @RequestParam(value = "busyLevel", required = false) Integer busyLevel,
-            @RequestParam(value = "engine", required = false) EngineType engine) throws IOException {
+            @RequestParam(value = "engine", required = false) EngineType engine,
+            HttpServletRequest httpRequest) throws IOException {
         if (file.isEmpty()) {
             throw new IllegalArgumentException("请上传 Excel 文件");
         }
@@ -61,7 +63,7 @@ public class ExcelReportController {
             throw new IllegalArgumentException("仅支持 .xlsx / .xls 文件");
         }
         ExcelBatchOptions options = new ExcelBatchOptions(role, reportType, tone, style, busyLevel, engine);
-        byte[] result = excelBatchService.processAndExport(file, options);
+        byte[] result = excelBatchService.processAndExport(file, options, SessionIds.from(httpRequest));
         String outName = "dailyflow-filled-" + LocalDate.now().format(DateTimeFormatter.BASIC_ISO_DATE) + ".xlsx";
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION, contentDisposition(outName))

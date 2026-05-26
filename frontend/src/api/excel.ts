@@ -1,3 +1,4 @@
+import { getSessionHeaders } from './session';
 import type { EngineType, ReportType, RoleType, StyleType, ToneType } from './types';
 
 const baseUrl = import.meta.env.VITE_API_BASE_URL ?? '';
@@ -50,6 +51,7 @@ export async function uploadExcelBatch(file: File, params: ExcelBatchParams): Pr
 
   const res = await fetch(`${baseUrl}/api/v1/reports/excel/batch`, {
     method: 'POST',
+    headers: getSessionHeaders(),
     body: form,
   });
   if (!res.ok) {

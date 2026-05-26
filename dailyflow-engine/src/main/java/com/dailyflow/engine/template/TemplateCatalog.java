@@ -29,7 +29,9 @@ public class TemplateCatalog {
     private List<TemplateInfo> templateInfos = List.of();
 
     @PostConstruct
-    void init() throws IOException {
+    public void init() throws IOException {
+        templatesById.clear();
+        templateBodies.clear();
         ClassPathResource configResource = new ClassPathResource("templates-config.yaml");
         TemplatesConfig config;
         try (InputStream in = configResource.getInputStream()) {
@@ -61,6 +63,10 @@ public class TemplateCatalog {
                         e.getTitle(),
                         List.copyOf(e.getQuickPhrases())))
                 .collect(Collectors.toList());
+    }
+
+    public void reload() throws IOException {
+        init();
     }
 
     public List<RoleInfo> listRoles() {

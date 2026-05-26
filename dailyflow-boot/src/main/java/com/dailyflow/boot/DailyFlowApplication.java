@@ -5,8 +5,10 @@ import com.dailyflow.engine.EngineConfiguration;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Import;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 @SpringBootApplication
+@EnableScheduling
 @Import({EngineConfiguration.class, AiConfiguration.class})
 public class DailyFlowApplication {
 

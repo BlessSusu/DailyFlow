@@ -98,7 +98,7 @@ public class ExcelBatchService {
         }
     }
 
-    public byte[] processAndExport(MultipartFile file, ExcelBatchOptions options) throws IOException {
+    public byte[] processAndExport(MultipartFile file, ExcelBatchOptions options, String sessionId) throws IOException {
         try (InputStream in = file.getInputStream(); Workbook workbook = WorkbookFactory.create(in)) {
             Sheet sheet = workbook.getNumberOfSheets() > 0 ? workbook.getSheetAt(0) : null;
             if (sheet == null) {
@@ -124,7 +124,7 @@ public class ExcelBatchService {
                     continue;
                 }
                 GenerateReportRequest request = buildRequest(row, mapping, keywordsRaw, options);
-                var response = reportGenerationService.generate(request, false);
+                var response = reportGenerationService.generate(request, false, sessionId);
                 Cell outputCell = getOrCreateCell(row, mapping.outputCol());
                 outputCell.setCellValue(response.plainText());
                 processed++;

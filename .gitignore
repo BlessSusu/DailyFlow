@@ -9,3 +9,4 @@ dailyflow-boot/src/main/resources/application-local.yml
 .DS_Store
 *.log
 *.tsbuildinfo
+data/

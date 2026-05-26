@@ -6,5 +6,11 @@ public record GenerateReportResponse(
         String markdown,
         String plainText,
         EngineType engineUsed,
-        long durationMs
-) {}
+        long durationMs,
+        String historyId,
+        boolean fallbackFromLlm
+) {
+    public GenerateReportResponse(String markdown, String plainText, EngineType engineUsed, long durationMs) {
+        this(markdown, plainText, engineUsed, durationMs, null, false);
+    }
+}

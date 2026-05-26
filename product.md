@@ -168,7 +168,7 @@ MVP 聚焦 **「极简输入，高质量输出」**。
 
 | 层级 | 选型 |
 |------|------|
-| 后端 | Java 21、Spring Boot 3.4、多模块 Maven |
+| 后端 | Java 17、Spring Boot 3.4、多模块 Maven |
 | Phase 1 引擎 | 模板 + YAML 词库规则引擎 |
 | Phase 2 AI | 小米 MiMo（Spring AI OpenAI 兼容客户端） |
 | 前端 | React 19 + Vite + TypeScript |

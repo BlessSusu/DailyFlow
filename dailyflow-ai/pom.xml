@@ -12,6 +12,10 @@
     <name>DailyFlow AI</name>
     <dependencies>
         <dependency>
+            <groupId>com.github.ben-manes.caffeine</groupId>
+            <artifactId>caffeine</artifactId>
+        </dependency>
+        <dependency>
             <groupId>com.dailyflow</groupId>
             <artifactId>dailyflow-core</artifactId>
         </dependency>

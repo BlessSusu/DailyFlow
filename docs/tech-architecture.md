@@ -20,6 +20,19 @@
 | POST | `/api/v1/reports/regenerate` | 重新生成 |
 | GET | `/api/v1/reports/excel/template` | 下载 Excel 批量模板 |
 | POST | `/api/v1/reports/excel/batch` | 上传 Excel，批量生成并下载回填文件 |
+| GET | `/api/v1/ai/status` | LLM 可用性 |
+| GET | `/api/v1/history?limit=20` | 匿名 session 历史（头 `X-Session-Id`） |
+| GET/PUT | `/api/v1/preferences` | 语气/引擎偏好 |
+| POST | `/api/v1/analytics/events` | 埋点 |
+| POST | `/api/v1/audio/transcribe` | 语音转关键词 |
+| GET | `/api/v1/reports/{id}/export?format=pdf` | 导出 PDF |
+| POST | `/api/v1/admin/reload` | 词库/模板热更新 |
+| * | `/api/v1/integrations/git/*` | GitHub/GitLab 活动与草稿 |
+| * | `/api/v1/integrations/jira/*` | Jira 今日 Issue |
+| * | `/api/v1/integrations/feishu/*` | 飞书 OAuth / 发消息 |
+| POST | `/api/v1/reminders/subscribe` | 邮件提醒订阅 |
+
+**数据：** Flyway 迁移（`generation_history`、`user_preferences`、`analytics_events` 等）；默认 H2 文件库，生产可用 `spring.profiles.active=postgres`。
 
 ### 生成请求示例
 

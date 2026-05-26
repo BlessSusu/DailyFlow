@@ -3,6 +3,7 @@ package com.dailyflow.boot.web;
 import com.dailyflow.api.dto.GenerateReportRequest;
 import com.dailyflow.api.dto.GenerateReportResponse;
 import com.dailyflow.boot.service.ReportGenerationService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -20,12 +21,14 @@ public class ReportController {
     }
 
     @PostMapping("/generate")
-    public GenerateReportResponse generate(@Valid @RequestBody GenerateReportRequest request) {
-        return reportGenerationService.generate(request, false);
+    public GenerateReportResponse generate(
+            @Valid @RequestBody GenerateReportRequest request, HttpServletRequest httpRequest) {
+        return reportGenerationService.generate(request, false, SessionIds.from(httpRequest));
     }
 
     @PostMapping("/regenerate")
-    public GenerateReportResponse regenerate(@Valid @RequestBody GenerateReportRequest request) {
-        return reportGenerationService.generate(request, true);
+    public GenerateReportResponse regenerate(
+            @Valid @RequestBody GenerateReportRequest request, HttpServletRequest httpRequest) {
+        return reportGenerationService.generate(request, true, SessionIds.from(httpRequest));
     }
 }
