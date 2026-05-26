@@ -16,6 +16,9 @@ import type {
   ToneType,
 } from './api/types';
 import { track, trackSessionStart } from './analytics/tracker';
+import ExcelBatchPanel from './components/ExcelBatchPanel';
+
+type AppTab = 'single' | 'excel';
 
 function parseKeywords(text: string, selectedPhrases: string[]): string[] {
   const fromText = text
@@ -41,6 +44,7 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copyHint, setCopyHint] = useState('');
+  const [tab, setTab] = useState<AppTab>('single');
 
   useEffect(() => {
     trackSessionStart();
@@ -138,6 +142,23 @@ export default function App() {
         <p>极简输入，结构化日报 / 周报</p>
       </header>
 
+      <nav className="tabs">
+        <button
+          type="button"
+          className={`tab ${tab === 'single' ? 'active' : ''}`}
+          onClick={() => setTab('single')}
+        >
+          单条录入
+        </button>
+        <button
+          type="button"
+          className={`tab ${tab === 'excel' ? 'active' : ''}`}
+          onClick={() => setTab('excel')}
+        >
+          Excel 批量
+        </button>
+      </nav>
+
       <section className="panel">
         <h2>配置</h2>
         <div className="row">
@@ -207,67 +228,80 @@ export default function App() {
         </div>
       </section>
 
-      <section className="panel">
-        <h2>录入</h2>
-        {quickPhrases.length > 0 && (
-          <div className="chips">
-            {quickPhrases.map((phrase) => (
+      {tab === 'single' ? (
+        <>
+          <section className="panel">
+            <h2>录入</h2>
+            {quickPhrases.length > 0 && (
+              <div className="chips">
+                {quickPhrases.map((phrase) => (
+                  <button
+                    key={phrase}
+                    type="button"
+                    className={`chip ${selectedPhrases.includes(phrase) ? 'selected' : ''}`}
+                    onClick={() => togglePhrase(phrase)}
+                  >
+                    {phrase}
+                  </button>
+                ))}
+              </div>
+            )}
+            <textarea
+              placeholder="输入关键词，用逗号或换行分隔，例如：修复支付bug，联调订单接口"
+              value={keywordText}
+              onChange={(e) => setKeywordText(e.target.value)}
+            />
+            {error && <p className="error">{error}</p>}
+            <div className="actions">
               <button
-                key={phrase}
                 type="button"
-                className={`chip ${selectedPhrases.includes(phrase) ? 'selected' : ''}`}
-                onClick={() => togglePhrase(phrase)}
+                className="primary"
+                disabled={loading}
+                onClick={() => handleGenerate(false)}
               >
-                {phrase}
+                {loading ? '生成中…' : '生成汇报'}
               </button>
-            ))}
-          </div>
-        )}
-        <textarea
-          placeholder="输入关键词，用逗号或换行分隔，例如：修复支付bug，联调订单接口"
-          value={keywordText}
-          onChange={(e) => setKeywordText(e.target.value)}
-        />
-        {error && <p className="error">{error}</p>}
-        <div className="actions">
-          <button
-            type="button"
-            className="primary"
-            disabled={loading}
-            onClick={() => handleGenerate(false)}
-          >
-            {loading ? '生成中…' : '生成汇报'}
-          </button>
-          <button
-            type="button"
-            className="secondary"
-            disabled={loading || !result}
-            onClick={() => handleGenerate(true)}
-          >
-            重新生成
-          </button>
-        </div>
-      </section>
+              <button
+                type="button"
+                className="secondary"
+                disabled={loading || !result}
+                onClick={() => handleGenerate(true)}
+              >
+                重新生成
+              </button>
+            </div>
+          </section>
 
-      {result && (
-        <section className="panel output">
-          <h2>生成结果</h2>
-          <div className="markdown-body">
-            <ReactMarkdown>{result.markdown}</ReactMarkdown>
-          </div>
-          <p className="meta">
-            引擎: {result.engineUsed} · 耗时: {result.durationMs}ms
-          </p>
-          <div className="actions">
-            <button type="button" className="primary" onClick={handleCopy}>
-              复制到剪贴板
-            </button>
-            <button type="button" className="secondary" onClick={handleExportMd}>
-              导出 .md
-            </button>
-          </div>
-          {copyHint && <p className="meta">{copyHint}</p>}
-        </section>
+          {result && (
+            <section className="panel output">
+              <h2>生成结果</h2>
+              <div className="markdown-body">
+                <ReactMarkdown>{result.markdown}</ReactMarkdown>
+              </div>
+              <p className="meta">
+                引擎: {result.engineUsed} · 耗时: {result.durationMs}ms
+              </p>
+              <div className="actions">
+                <button type="button" className="primary" onClick={handleCopy}>
+                  复制到剪贴板
+                </button>
+                <button type="button" className="secondary" onClick={handleExportMd}>
+                  导出 .md
+                </button>
+              </div>
+              {copyHint && <p className="meta">{copyHint}</p>}
+            </section>
+          )}
+        </>
+      ) : (
+        <ExcelBatchPanel
+          role={role}
+          reportType={reportType}
+          tone={tone}
+          style={style}
+          busyLevel={busyLevel}
+          engine={engine}
+        />
       )}
     </>
   );

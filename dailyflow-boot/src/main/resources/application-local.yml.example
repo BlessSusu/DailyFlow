@@ -2,4 +2,4 @@
 spring:
   ai:
     openai:
-      api-key: your-mimo-api-key
+      api-key: sk-c32ec53k7pqhncddv5dej21h9ahx15ctrkkee3551u2hw43i

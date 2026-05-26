@@ -4,6 +4,10 @@ server:
 spring:
   application:
     name: dailyflow
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
   autoconfigure:
     exclude:
       - org.springframework.ai.model.openai.autoconfigure.OpenAiChatAutoConfiguration

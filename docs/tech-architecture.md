@@ -18,6 +18,8 @@
 | GET | `/api/v1/templates?role=RD&type=DAILY` | 模板与快捷短语 |
 | POST | `/api/v1/reports/generate` | 生成汇报 |
 | POST | `/api/v1/reports/regenerate` | 重新生成 |
+| GET | `/api/v1/reports/excel/template` | 下载 Excel 批量模板 |
+| POST | `/api/v1/reports/excel/batch` | 上传 Excel，批量生成并下载回填文件 |
 
 ### 生成请求示例
 

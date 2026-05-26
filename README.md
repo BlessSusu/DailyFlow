@@ -8,6 +8,7 @@
 - 关键词录入 + 快捷短语
 - 规则润色引擎（Phase 1）
 - 一键复制 Markdown
+- Excel 批量：导入模板 → 按行生成 → 回填「生成内容」列并导出
 
 ## 快速开始
 
@@ -58,7 +59,7 @@ frontend/            # React + Vite
 docs/                # 技术文档
 ```
 
-详见 [docs/tech-architecture.md](docs/tech-architecture.md) 与 [product.md](product.md)。
+详见 [docs/tech-architecture.md](docs/tech-architecture.md)、[product.md](product.md)、[docs/ROADMAP.md](docs/ROADMAP.md)。
 
 ## Docker Compose
 
