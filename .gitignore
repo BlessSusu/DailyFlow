@@ -1,0 +1,10 @@
+target/
+node_modules/
+dist/
+.idea/
+*.iml
+.env
+.env.local
+dailyflow-boot/src/main/resources/application-local.yml
+.DS_Store
+*.log

@@ -1,0 +1,74 @@
+roles:
+  - code: RD
+    label: 研发
+    defaultTemplateId: rd-daily
+  - code: PM
+    label: 产品经理
+    defaultTemplateId: pm-daily
+  - code: OPS
+    label: 运营
+    defaultTemplateId: ops-daily
+
+templates:
+  - id: rd-daily
+    role: RD
+    reportType: DAILY
+    title: 研发日报
+    file: templates/rd-daily.md
+    quickPhrases:
+      - 修复线上bug
+      - 接口联调
+      - Code Review
+      - 技术方案评审
+      - 版本上线
+  - id: rd-weekly
+    role: RD
+    reportType: WEEKLY
+    title: 研发周报
+    file: templates/rd-weekly.md
+    quickPhrases:
+      - 完成迭代交付
+      - 性能优化
+      - 技术债务治理
+      - 跨团队联调
+  - id: pm-daily
+    role: PM
+    reportType: DAILY
+    title: 产品日报
+    file: templates/pm-daily.md
+    quickPhrases:
+      - 撰写PRD
+      - 需求评审
+      - 数据分析
+      - 用户调研
+      - 需求对齐会议
+  - id: pm-weekly
+    role: PM
+    reportType: WEEKLY
+    title: 产品周报
+    file: templates/pm-weekly.md
+    quickPhrases:
+      - 版本规划
+      - 竞品分析
+      - 路线图更新
+      - 关键指标复盘
+  - id: ops-daily
+    role: OPS
+    reportType: DAILY
+    title: 运营日报
+    file: templates/ops-daily.md
+    quickPhrases:
+      - 活动策划
+      - 渠道投放优化
+      - 数据复盘
+      - 用户触达
+  - id: ops-weekly
+    role: OPS
+    reportType: WEEKLY
+    title: 运营周报
+    file: templates/ops-weekly.md
+    quickPhrases:
+      - 活动复盘
+      - 增长实验
+      - 转化漏斗分析
+      - 内容运营

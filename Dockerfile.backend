@@ -1,0 +1,15 @@
+FROM eclipse-temurin:21-jdk-alpine AS build
+WORKDIR /app
+COPY pom.xml .
+COPY dailyflow-core dailyflow-core
+COPY dailyflow-engine dailyflow-engine
+COPY dailyflow-api dailyflow-api
+COPY dailyflow-ai dailyflow-ai
+COPY dailyflow-boot dailyflow-boot
+RUN apk add --no-cache maven && mvn -pl dailyflow-boot -am package -DskipTests -q
+
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+COPY --from=build /app/dailyflow-boot/target/dailyflow-boot-*.jar app.jar
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "app.jar"]
